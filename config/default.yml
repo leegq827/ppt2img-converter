@@ -1,0 +1,34 @@
+# PPT转图片服务 - 默认配置
+
+api:
+  version: "v1"
+
+flask:
+  MAX_CONTENT_LENGTH: 1073741824  # 1GB
+  port: 5000
+  host: "0.0.0.0"
+  debug: false
+
+converter:
+  temp_dir: "./data/temp"
+  max_file_size: 1073741824  # 1GB
+  timeout: 300  # 5分钟
+  cleanup_after: 3600  # 1小时后清理
+  cleanup_interval: 3600  # 每小时清理一次
+  file_retention: 86400  # 24小时保留
+  max_workers: 4  # 每页并发转换线程数（可根据机器核数调整）
+  allowed_extensions: 
+    - "ppt"
+    - "pptx"
+    - "odp"
+
+paths:
+  upload_dir: "./data/uploads"
+  output_dir: "./data/outputs"  
+  log_dir: "./logs"
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
+  file_max_bytes: 10485760  # 10MB
+  file_backup_count: 5

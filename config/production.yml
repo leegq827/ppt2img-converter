@@ -1,0 +1,23 @@
+# PPT转图片服务 - 生产环境配置
+
+flask:
+  debug: false
+  port: 5000
+
+converter:
+  temp_dir: "/var/lib/ppt-converter/temp"
+  max_file_size: 52428800  # 50MB (生产环境限制更严格)
+  timeout: 180  # 3分钟 (生产环境超时更短)
+  cleanup_after: 1800  # 30分钟后清理
+  cleanup_interval: 1800  # 每30分钟清理一次
+  file_retention: 43200  # 12小时保留
+
+paths:
+  upload_dir: "/var/lib/ppt-converter/uploads"
+  output_dir: "/var/lib/ppt-converter/outputs"
+  log_dir: "/var/log/ppt-converter"
+
+logging:
+  level: "WARNING"  # 生产环境减少日志
+  file_max_bytes: 52428800  # 50MB
+  file_backup_count: 10

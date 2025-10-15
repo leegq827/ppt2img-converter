@@ -1,0 +1,36 @@
+[Unit]
+Description=PPT to Image Converter API Service
+After=network.target
+Documentation=file:///opt/ppt-converter/docs/
+
+[Service]
+Type=simple
+User=pptuser
+Group=pptuser
+WorkingDirectory=/opt/ppt-converter
+Environment=DISPLAY=:99
+Environment=PYTHONPATH=/opt/ppt-converter/src
+ExecStartPre=/bin/bash -c 'Xvfb :99 -screen 0 1024x768x24 -ac +extension GLX & echo $! > /var/run/ppt-converter-xvfb.pid'
+ExecStart=/usr/local/bin/gunicorn --bind 0.0.0.0:5000 --workers 2 --timeout 300 --chdir /opt/ppt-converter src.api.server:app
+ExecStop=/bin/kill -s QUIT $MAINPID
+ExecStopPost=/bin/bash -c 'kill $(cat /var/run/ppt-converter-xvfb.pid 2>/dev/null) 2>/dev/null || true'
+ExecReload=/bin/kill -s HUP $MAINPID
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# 资源限制
+LimitNOFILE=65536
+MemoryMax=2G
+CPUQuota=200%
+
+# 安全设置
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/tmp /var/log/ppt-converter /var/lib/ppt-converter
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

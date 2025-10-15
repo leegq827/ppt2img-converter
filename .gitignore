@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+
+# macOS
+.DS_Store
+
+# Virtualenv
+.venv/
+
+# Logs
+logs/*
+!logs/.gitkeep
+
+# Data directories
+data/uploads/*
+!data/uploads/.gitkeep
+data/outputs/*
+!data/outputs/.gitkeep
+data/temp/*
+!data/temp/.gitkeep
+demo_output/*
+!demo_output/.gitkeep
+
+# Frontend (Next.js)
+webapp/node_modules/
+webapp/.next/
+webapp/.turbo/
+webapp/.vercel/
+webapp/.env*
+webapp/.pnpm-store/
+webapp/.eslintcache
+webapp/.cache/
+
+# Editors
+.idea/
+.vscode/
+
+# Misc
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
