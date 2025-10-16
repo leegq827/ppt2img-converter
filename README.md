@@ -78,6 +78,12 @@ ppt-converter/
 │   └── SERVER_DEPLOYMENT.md
 ├── tests/                 # 测试文件
 ├── examples/              # 示例文件
+├── webapp/                # 前端Web应用（Next.js）
+│   ├── app/               # 应用入口与页面
+│   ├── components/        # 组件
+│   ├── public/            # 静态资源
+│   ├── package.json
+│   └── README.md
 ├── logs/                  # 日志目录
 └── data/                  # 数据目录
     ├── uploads/
